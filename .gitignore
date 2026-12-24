@@ -1,0 +1,3 @@
+*.o
+mtrace.exe
+LogsFolder/*.log

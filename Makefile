@@ -7,8 +7,8 @@ SRC = src/Ptracer.c \
       src/TUI.c \
       src/logs.c \
       src/Filter.c \
-      main.c \
-      shell.c
+      src/main.c \
+      src/shell.c
 
 OBJ = $(SRC:.c=.o)
 TARGET = mtrace.exe
@@ -33,11 +33,11 @@ src/logs.o: src/logs.c include/Logs.h
 src/filter.o: src/filter.c include/Filter.h
 	$(CC) $(CFLAGS) -c src/filter.c -o src/filter.o
 
-main.o: main.c include/Shell.h
-	$(CC) $(CFLAGS) -c main.c -o main.o
+src/main.o: src/main.c include/Shell.h
+	$(CC) $(CFLAGS) -c src/main.c -o src/main.o
 
-shell.o: shell.c include/Shell.h include/Ptracer.h include/TUI.h include/Filter.h
-	$(CC) $(CFLAGS) -c shell.c -o shell.o
+src/shell.o: src/shell.c include/Shell.h include/Ptracer.h include/TUI.h include/Filter.h
+	$(CC) $(CFLAGS) -c src/shell.c -o src/shell.o
 
 clean:
-	rm -f src/*.o *.o
+	rm -f src/*.o
